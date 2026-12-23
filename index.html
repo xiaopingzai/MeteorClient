@@ -1,0 +1,2277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050608">
+<meta name="description" content="Meteor Client 全版本下载、简体中文汉化版与 GitHub 仓库源码加速。">
+<title>Meteor Client — Archive & Accelerator</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a0b0f'/%3E%3Ccircle cx='40' cy='24' r='11' fill='%23ff5a45'/%3E%3Cpath d='M10 52 29 33l7 7-19 12z' fill='%23ffb086'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --bg: #050608;
+    --bg-2: #08090d;
+    --surface: rgba(255, 255, 255, 0.032);
+    --surface-hi: rgba(255, 255, 255, 0.055);
+    --stroke: rgba(255, 255, 255, 0.085);
+    --stroke-strong: rgba(255, 255, 255, 0.17);
+    --text: #f3f5f9;
+    --text-soft: #c9cfdb;
+    --muted: #99a1b3;
+    --dim: #626a7b;
+    --accent: #ff5a45;
+    --accent-2: #ffb086;
+    --accent-soft: rgba(255, 90, 69, 0.12);
+    --green: #59e3a1;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --wrap: min(1180px, calc(100% - 48px));
+    --radius: 18px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+  body {
+    margin: 0;
+    color: var(--text);
+    background: var(--bg);
+    font-family: var(--sans);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+  body.no-scroll { overflow: hidden; }
+  ::selection { background: rgba(255, 90, 69, 0.35); color: #fff; }
+  a { color: inherit; }
+  button, input, select { font: inherit; }
+  code { font-family: var(--mono); }
+  svg { display: block; }
+
+  .wrap {
+    width: var(--wrap);
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+
+  #cosmos {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.9;
+  }
+
+  .page-aura {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      radial-gradient(900px 520px at 78% -8%, rgba(255, 90, 69, 0.11), transparent 70%),
+      radial-gradient(760px 560px at 4% 30%, rgba(92, 126, 255, 0.07), transparent 72%);
+  }
+
+  /* ===== 顶部悬浮导航 ===== */
+  .site-header {
+    position: fixed;
+    top: 16px;
+    left: 0;
+    right: 0;
+    z-index: 60;
+    pointer-events: none;
+    transition: top 0.25s ease;
+  }
+
+  .nav-shell {
+    width: min(1180px, calc(100% - 32px));
+    margin: 0 auto;
+    min-height: 58px;
+    padding: 0 10px 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(9, 10, 14, 0.72);
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    pointer-events: auto;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    flex: 0 0 auto;
+  }
+
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: linear-gradient(145deg, rgba(255, 90, 69, 0.22), rgba(255, 176, 134, 0.04));
+    border: 1px solid rgba(255, 120, 96, 0.32);
+  }
+  .brand-mark svg { width: 18px; height: 18px; }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.05;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    font-size: 0.82rem;
+  }
+  .brand-text small {
+    color: var(--dim);
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    margin-top: 3px;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .nav-links a {
+    padding: 8px 13px;
+    border-radius: 9px;
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 0.84rem;
+    font-weight: 500;
+    transition: color 0.18s ease, background 0.18s ease;
+    white-space: nowrap;
+  }
+  .nav-links a:hover {
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.055);
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 0 0 auto;
+  }
+
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border-radius: 9px;
+    color: var(--text-soft);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 600;
+    transition: color 0.18s ease, background 0.18s ease;
+    white-space: nowrap;
+  }
+  .nav-link:hover { color: #fff; background: rgba(255, 255, 255, 0.055); }
+  .nav-link svg { width: 14px; height: 14px; }
+  .nav-link.github { border: 1px solid var(--stroke); }
+  .nav-link.github:hover { border-color: var(--stroke-strong); }
+
+  /* ===== Hero ===== */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 118px 0 42px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: radial-gradient(600px circle at var(--mx, 70%) var(--my, 35%), rgba(255, 120, 92, 0.09), transparent 60%);
+    transition: opacity 0.3s ease;
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 180px;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(to bottom, transparent, var(--bg));
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(380px, 0.92fr);
+    gap: 44px;
+    align-items: center;
+  }
+
+  .live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px 5px 9px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 120, 96, 0.24);
+    background: rgba(255, 90, 69, 0.07);
+    color: #ffc0b4;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .live-pill .pulse {
+    position: relative;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 0 rgba(255, 90, 69, 0.5);
+    animation: pulse 2.2s infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(255, 90, 69, 0.55); }
+    70% { box-shadow: 0 0 0 9px rgba(255, 90, 69, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 90, 69, 0); }
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(3.6rem, 7.8vw, 6.7rem);
+    line-height: 0.93;
+    letter-spacing: -0.065em;
+    font-weight: 800;
+    font-family: "Inter", var(--sans);
+  }
+  h1 .line { display: block; }
+  h1 .outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.42);
+  }
+  h1 .dot {
+    color: var(--accent);
+    -webkit-text-stroke: 0;
+  }
+  .hero-cn {
+    margin: 18px 0 0;
+    font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .hero-lead {
+    margin: 10px 0 0;
+    max-width: 500px;
+    color: var(--muted);
+    font-size: 0.97rem;
+    line-height: 1.85;
+  }
+
+  .hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 17px;
+    border-radius: 11px;
+    border: 1px solid transparent;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 650;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn svg { width: 15px; height: 15px; flex: 0 0 auto; }
+  .btn-lg { min-height: 50px; padding: 12px 20px; font-size: 0.93rem; border-radius: 12px; }
+  .btn-sm { min-height: 36px; padding: 7px 12px; font-size: 0.78rem; border-radius: 9px; }
+  .btn-sm svg { width: 13px; height: 13px; }
+
+  .btn-primary {
+    background: #f2f4f8;
+    color: #08090d;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+  }
+  .btn-primary:hover {
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.07), 0 16px 38px rgba(0, 0, 0, 0.4);
+  }
+  .btn-primary .meta {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: #6b7280;
+  }
+  .btn-primary .arrow-dot { color: var(--accent); }
+
+  .btn-ghost {
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.035);
+    border-color: var(--stroke);
+    backdrop-filter: blur(8px);
+  }
+  .btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.075);
+    border-color: var(--stroke-strong);
+  }
+
+  .btn-quiet {
+    color: var(--muted);
+    background: transparent;
+    border-color: transparent;
+  }
+  .btn-quiet:hover { color: var(--text); background: rgba(255, 255, 255, 0.045); }
+
+  .hero-stats {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid var(--stroke);
+    max-width: 520px;
+  }
+  .hero-stat { flex: 1; min-width: 0; padding-right: 20px; }
+  .hero-stat + .hero-stat { padding-left: 20px; border-left: 1px solid var(--stroke); }
+  .hero-stat strong {
+    display: block;
+    font-family: "Inter", var(--sans);
+    font-size: 1.65rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+  }
+  .hero-stat span { display: block; margin-top: 5px; color: var(--dim); font-size: 0.74rem; }
+
+  /* ===== 轨道视觉 ===== */
+  .hero-visual {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 480px;
+  }
+
+  .orbital {
+    position: relative;
+    width: min(430px, 86vw);
+    aspect-ratio: 1;
+  }
+
+  .orbital::before {
+    content: "";
+    position: absolute;
+    inset: 12%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 90, 69, 0.14), transparent 66%);
+    filter: blur(20px);
+  }
+
+  .ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.085);
+  }
+  .ring.r1 { inset: 3%; border-color: rgba(255, 255, 255, 0.11); }
+  .ring.r2 { inset: 13%; border-style: dashed; border-color: rgba(255, 255, 255, 0.13); }
+  .ring.r3 { inset: 26%; border-color: rgba(255, 255, 255, 0.08); }
+
+  .ring-rotor {
+    position: absolute;
+    inset: 3%;
+    border-radius: 50%;
+    animation: spin 26s linear infinite;
+  }
+  .ring-rotor::before {
+    content: "";
+    position: absolute;
+    top: 8.5%;
+    left: 12%;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 16px rgba(255, 90, 69, 0.9), 0 0 32px rgba(255, 90, 69, 0.5);
+  }
+  .ring-rotor.reverse {
+    inset: 13%;
+    animation-duration: 18s;
+    animation-direction: reverse;
+  }
+  .ring-rotor.reverse::before {
+    top: auto;
+    bottom: 6%;
+    left: auto;
+    right: 26%;
+    width: 5px;
+    height: 5px;
+    background: #fff;
+    box-shadow: 0 0 14px rgba(255, 255, 255, 0.8);
+  }
+  .ring-rotor.outer {
+    inset: 0;
+    animation-duration: 40s;
+  }
+  .ring-rotor.outer::before {
+    top: 18%;
+    left: 4%;
+    width: 4px;
+    height: 4px;
+    background: var(--accent-2);
+    box-shadow: 0 0 12px rgba(255, 176, 134, 0.8);
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .orb-core {
+    position: absolute;
+    inset: 27%;
+    z-index: 2;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background:
+      radial-gradient(circle at 36% 24%, rgba(255, 255, 255, 0.13), transparent 46%),
+      linear-gradient(150deg, rgba(28, 30, 39, 0.92), rgba(10, 11, 15, 0.96));
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    box-shadow:
+      0 30px 70px rgba(0, 0, 0, 0.6),
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      0 0 70px rgba(255, 90, 69, 0.09);
+    backdrop-filter: blur(14px);
+  }
+  .orb-eyebrow {
+    color: var(--dim);
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.16em;
+  }
+  .orb-core strong {
+    margin-top: 4px;
+    font-family: "Inter", var(--sans);
+    font-size: clamp(2.7rem, 5.6vw, 4rem);
+    line-height: 1;
+    letter-spacing: -0.06em;
+    font-weight: 800;
+    background: linear-gradient(140deg, #fff 12%, #ffb59e 88%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .orb-build {
+    margin-top: 5px;
+    color: var(--accent-2);
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.05em;
+  }
+  .orb-mc {
+    margin-top: 10px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    border: 1px solid var(--stroke);
+    color: var(--dim);
+    font-family: var(--mono);
+    font-size: 0.56rem;
+    letter-spacing: 0.06em;
+  }
+
+  .orb-tag {
+    position: absolute;
+    z-index: 3;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(11, 12, 17, 0.78);
+    color: var(--text-soft);
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.09em;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  }
+  .orb-tag.t1 { top: 7%; right: 7%; }
+  .orb-tag.t2 { bottom: 13%; left: 0; }
+  .orb-tag.t3 { top: 38%; left: -4%; }
+  .orb-tag i {
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+    margin-right: 6px;
+    vertical-align: 1px;
+  }
+
+  .scroll-cue {
+    position: absolute;
+    left: 50%;
+    bottom: 26px;
+    z-index: 3;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    color: var(--dim);
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.18em;
+    text-decoration: none;
+  }
+  .scroll-cue::after {
+    content: "";
+    width: 1px;
+    height: 26px;
+    background: linear-gradient(to bottom, var(--dim), transparent);
+  }
+
+  /* ===== 跑马灯 ===== */
+  .marquee {
+    position: relative;
+    z-index: 2;
+    overflow: hidden;
+    border-top: 1px solid var(--stroke);
+    border-bottom: 1px solid var(--stroke);
+    background: rgba(255, 255, 255, 0.018);
+    padding: 15px 0;
+    display: flex;
+    user-select: none;
+  }
+  .marquee-track {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+    width: max-content;
+    padding-right: 34px;
+    animation: marquee 38s linear infinite;
+  }
+  .marquee-track span {
+    display: inline-flex;
+    align-items: center;
+    gap: 34px;
+    color: var(--dim);
+    font-family: var(--mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.16em;
+    white-space: nowrap;
+  }
+  .marquee-track span::after {
+    content: "✦";
+    color: rgba(255, 90, 69, 0.65);
+    font-size: 0.72rem;
+  }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  /* ===== 通用分区 ===== */
+  .section { position: relative; z-index: 2; padding: 92px 0; }
+  .section + .section { padding-top: 28px; }
+
+  .section-head {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr) minmax(0, 320px);
+    gap: 20px;
+    align-items: end;
+    padding-top: 26px;
+    margin-bottom: 34px;
+    border-top: 1px solid var(--stroke);
+  }
+  .section-no {
+    color: var(--accent-2);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    padding-bottom: 7px;
+  }
+  .kicker {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--dim);
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.16em;
+    font-weight: 500;
+  }
+  .section h2 {
+    margin: 0;
+    font-size: clamp(1.75rem, 3.4vw, 2.55rem);
+    line-height: 1.18;
+    letter-spacing: -0.04em;
+    font-weight: 750;
+  }
+  .section-desc {
+    margin: 0 0 4px;
+    color: var(--muted);
+    font-size: 0.86rem;
+    line-height: 1.8;
+    text-align: right;
+  }
+
+  /* ===== 版本列表 ===== */
+  .version-panel {
+    border: 1px solid var(--stroke);
+    border-radius: 20px;
+    background: rgba(12, 14, 19, 0.72);
+    backdrop-filter: blur(14px);
+    overflow: hidden;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+  }
+
+  .version-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--stroke);
+    background: rgba(255, 255, 255, 0.018);
+  }
+  .toolbar-label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--dim);
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+  .toolbar-label i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 10px rgba(89, 227, 161, 0.6);
+  }
+  .version-search {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    width: 230px;
+    max-width: 100%;
+    padding: 6px 10px;
+    border: 1px solid var(--stroke);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.025);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+  .version-search:focus-within {
+    border-color: rgba(255, 120, 96, 0.52);
+    box-shadow: 0 0 0 3px rgba(255, 90, 69, 0.09);
+  }
+  .version-search svg { width: 13px; height: 13px; color: var(--dim); flex: 0 0 auto; }
+  .version-search input {
+    min-width: 0;
+    width: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 0.74rem;
+  }
+  .version-search input::placeholder { color: var(--dim); }
+  .version-search kbd {
+    flex: 0 0 auto;
+    padding: 1px 5px;
+    border: 1px solid var(--stroke);
+    border-radius: 4px;
+    color: var(--dim);
+    font-family: var(--mono);
+    font-size: 0.6rem;
+  }
+
+  .version-list { display: flex; flex-direction: column; }
+
+  .version-row {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+    padding: 15px 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+    transition: background 0.18s ease;
+    position: relative;
+  }
+  .version-row:last-child { border-bottom: 0; }
+  .version-row::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 16px;
+    bottom: 16px;
+    width: 2px;
+    border-radius: 2px;
+    background: transparent;
+    transition: background 0.18s ease;
+  }
+  .version-row:hover { background: rgba(255, 255, 255, 0.028); }
+  .version-row:hover::before { background: var(--accent); }
+  .version-row.is-latest {
+    background: linear-gradient(90deg, rgba(255, 90, 69, 0.06), transparent 55%);
+  }
+  .version-row.is-latest::before { background: var(--accent); box-shadow: 0 0 14px rgba(255, 90, 69, 0.6); }
+
+  .v-index {
+    color: var(--dim);
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+  }
+  .v-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .v-title h3 {
+    margin: 0;
+    font-family: "Inter", var(--sans);
+    font-size: 1.04rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .v-build {
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.7rem;
+  }
+  .v-file {
+    display: block;
+    margin-top: 2px;
+    color: var(--dim);
+    font-family: var(--mono);
+    font-size: 0.69rem;
+    overflow-wrap: anywhere;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 0.56rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    line-height: 1.7;
+  }
+  .badge-live {
+    color: #ffb7a9;
+    background: rgba(255, 90, 69, 0.14);
+    border: 1px solid rgba(255, 90, 69, 0.28);
+  }
+  .v-actions { display: flex; align-items: center; gap: 7px; }
+  .v-actions .btn-primary { background: #eef0f5; }
+  .v-actions .btn-primary:hover { background: #fff; }
+
+  .empty-state {
+    display: none;
+    padding: 34px 18px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.86rem;
+  }
+  .empty-state.show { display: block; }
+
+  .panel-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 12px 18px;
+    border-top: 1px solid var(--stroke);
+    color: var(--dim);
+    font-size: 0.72rem;
+  }
+  .panel-foot code {
+    color: var(--muted);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--stroke);
+    border-radius: 5px;
+    padding: 1px 5px;
+    font-size: 0.68rem;
+  }
+
+  /* ===== 汉化版 ===== */
+  .zh-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .zh-card {
+    position: relative;
+    overflow: hidden;
+    padding: 26px;
+    border-radius: var(--radius);
+    border: 1px solid var(--stroke);
+    background: linear-gradient(155deg, rgba(24, 27, 36, 0.78), rgba(10, 11, 15, 0.82));
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+    transition: border-color 0.22s ease, transform 0.22s ease;
+  }
+  .zh-card:hover {
+    border-color: rgba(255, 120, 96, 0.26);
+    transform: translateY(-2px);
+  }
+  .zh-card::before {
+    content: "";
+    position: absolute;
+    top: -90px;
+    right: -80px;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 90, 69, 0.13), transparent 68%);
+    pointer-events: none;
+  }
+  .zh-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    position: relative;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    color: #ffc1b5;
+    background: rgba(255, 90, 69, 0.11);
+    border: 1px solid rgba(255, 90, 69, 0.24);
+  }
+  .chip.neoforge {
+    color: #ffdcb8;
+    background: rgba(255, 168, 96, 0.09);
+    border-color: rgba(255, 168, 96, 0.23);
+  }
+  .zh-size { color: var(--dim); font-family: var(--mono); font-size: 0.68rem; }
+
+  .zh-big {
+    margin: 22px 0 0;
+    font-family: "Inter", var(--sans);
+    font-size: clamp(2.8rem, 5.8vw, 4.4rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.065em;
+    color: rgba(255, 255, 255, 0.94);
+    position: relative;
+  }
+  .zh-big sup {
+    font-size: 0.28em;
+    color: var(--accent);
+    vertical-align: super;
+    letter-spacing: 0;
+    margin-left: 3px;
+  }
+  .zh-card h3 {
+    margin: 14px 0 0;
+    font-size: 1.02rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    position: relative;
+  }
+  .zh-desc {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 0.82rem;
+    position: relative;
+  }
+  .zh-file {
+    display: block;
+    margin: 18px 0 16px;
+    padding: 9px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--stroke);
+    background: rgba(0, 0, 0, 0.22);
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    overflow-wrap: anywhere;
+    position: relative;
+  }
+  .card-actions { display: flex; flex-wrap: wrap; gap: 7px; position: relative; }
+
+  .zh-foot {
+    margin: 18px 0 0;
+    color: var(--dim);
+    font-size: 0.76rem;
+  }
+  .zh-foot a { color: var(--accent-2); text-decoration: none; }
+  .zh-foot a:hover { text-decoration: underline; }
+
+  /* ===== 仓库加速工作台 ===== */
+  .workbench {
+    display: grid;
+    grid-template-columns: 320px minmax(0, 1fr);
+    border-radius: 20px;
+    border: 1px solid var(--stroke);
+    background: rgba(11, 13, 18, 0.74);
+    backdrop-filter: blur(14px);
+    overflow: hidden;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+  }
+
+  .wb-side {
+    padding: 20px;
+    border-right: 1px solid var(--stroke);
+    background: rgba(255, 255, 255, 0.017);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .wb-label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--dim);
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+  }
+  .repo-options { display: flex; flex-direction: column; gap: 7px; }
+  .repo-option {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--stroke);
+    background: rgba(255, 255, 255, 0.02);
+    color: var(--muted);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+  }
+  .repo-option:hover { border-color: var(--stroke-strong); color: var(--text); }
+  .repo-option.active {
+    border-color: rgba(255, 120, 96, 0.35);
+    background: rgba(255, 90, 69, 0.075);
+    color: var(--text);
+  }
+  .repo-option span {
+    min-width: 0;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+  }
+  .repo-option svg { width: 14px; height: 14px; flex: 0 0 auto; color: var(--dim); }
+  .repo-option.active svg { color: var(--accent-2); }
+
+  .wb-field { display: flex; flex-direction: column; }
+  .wb-select {
+    width: 100%;
+    min-height: 40px;
+    padding: 8px 11px;
+    border: 1px solid var(--stroke-strong);
+    border-radius: 9px;
+    background: #101219;
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 0.73rem;
+    outline: 0;
+  }
+  .wb-select:focus {
+    border-color: rgba(255, 120, 96, 0.52);
+    box-shadow: 0 0 0 3px rgba(255, 90, 69, 0.09);
+  }
+  .segmented {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+    padding: 3px;
+    border: 1px solid var(--stroke);
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.22);
+  }
+  .segmented button {
+    min-height: 34px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--dim);
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease;
+  }
+  .segmented button:hover { color: var(--text); }
+  .segmented button.active {
+    background: rgba(255, 255, 255, 0.09);
+    color: var(--text);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+  }
+  .wb-hint {
+    margin: auto 0 0;
+    padding-top: 16px;
+    border-top: 1px dashed var(--stroke);
+    color: var(--dim);
+    font-size: 0.7rem;
+    line-height: 1.7;
+  }
+
+  .wb-main { padding: 20px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+  .wb-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .wb-head-title { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .wb-head-title i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex: 0 0 auto;
+  }
+  .wb-head-title code {
+    color: var(--muted);
+    font-size: 0.69rem;
+    overflow-wrap: anywhere;
+  }
+  .wb-head-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--dim);
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    flex: 0 0 auto;
+  }
+  .wb-head-right::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 8px rgba(89, 227, 161, 0.55);
+  }
+
+  .route-list { display: flex; flex-direction: column; gap: 8px; }
+  .route-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 12px 11px 14px;
+    border: 1px solid var(--stroke);
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.017);
+    transition: border-color 0.18s ease, background 0.18s ease;
+  }
+  .route-item:hover { border-color: var(--stroke-strong); background: rgba(255, 255, 255, 0.03); }
+  .route-item.primary {
+    border-color: rgba(255, 120, 96, 0.26);
+    background: linear-gradient(90deg, rgba(255, 90, 69, 0.055), rgba(255, 255, 255, 0.012) 55%);
+  }
+  .route-info { min-width: 0; }
+  .route-title {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+  .route-title em {
+    font-style: normal;
+    color: var(--dim);
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    font-weight: 500;
+    padding: 1px 6px;
+    border: 1px solid var(--stroke);
+    border-radius: 999px;
+  }
+  .route-url {
+    display: block;
+    margin-top: 3px;
+    color: var(--dim);
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .route-actions { display: flex; align-items: center; gap: 6px; }
+  .icon-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--stroke);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  }
+  .icon-btn:hover { background: rgba(255, 255, 255, 0.06); border-color: var(--stroke-strong); color: var(--text); }
+  .icon-btn svg { width: 14px; height: 14px; }
+
+  .clone-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 10px 10px 13px;
+    border: 1px solid var(--stroke);
+    border-radius: 11px;
+    background: #07080b;
+  }
+  .clone-prompt { color: var(--accent); font-family: var(--mono); font-size: 0.72rem; flex: 0 0 auto; }
+  .clone-bar code {
+    min-width: 0;
+    flex: 1;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    white-space: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .clone-bar code::-webkit-scrollbar { display: none; }
+  .clone-bar .icon-btn { flex: 0 0 auto; }
+
+  /* ===== Baritone ===== */
+  .baritone-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .baritone-tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 15px 14px 13px;
+    border: 1px solid var(--stroke);
+    border-radius: 12px;
+    background: rgba(12, 14, 19, 0.68);
+    text-decoration: none;
+    overflow: hidden;
+    transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+  }
+  .baritone-tile:hover {
+    border-color: rgba(255, 120, 96, 0.32);
+    background: rgba(255, 255, 255, 0.045);
+    transform: translateY(-2px);
+  }
+  .baritone-tile .bar-num {
+    font-family: "Inter", var(--sans);
+    font-size: 1.02rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+  .baritone-tile .bar-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    color: var(--dim);
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.05em;
+  }
+  .baritone-tile .bar-meta svg { width: 12px; height: 12px; color: var(--dim); transition: transform 0.18s ease, color 0.18s ease; }
+  .baritone-tile:hover .bar-meta svg { transform: translate(2px, -2px); color: var(--accent-2); }
+  .baritone-tile.latest {
+    border-color: rgba(255, 120, 96, 0.32);
+    background: linear-gradient(145deg, rgba(255, 90, 69, 0.1), rgba(12, 14, 19, 0.72) 68%);
+  }
+  .baritone-tile.latest .bar-meta { color: var(--accent-2); }
+  .baritone-tile.latest::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(225deg, rgba(255, 90, 69, 0.35) 0%, transparent 64%);
+  }
+  .baritone-note {
+    margin: 16px 0 0;
+    color: var(--dim);
+    font-size: 0.74rem;
+  }
+
+  /* ===== 页脚 ===== */
+  .site-footer {
+    position: relative;
+    z-index: 2;
+    margin-top: 60px;
+    border-top: 1px solid var(--stroke);
+    overflow: hidden;
+    background: #040507;
+  }
+  .footer-inner {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 28px;
+    flex-wrap: wrap;
+    padding: 42px 0 20px;
+  }
+  .footer-brand { display: flex; align-items: center; gap: 12px; }
+  .footer-brand .brand-text { font-size: 0.9rem; }
+  .footer-note {
+    max-width: 430px;
+    margin: 0;
+    color: var(--dim);
+    font-size: 0.74rem;
+    line-height: 1.8;
+  }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 16px; padding-top: 4px; }
+  .footer-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.76rem;
+    transition: color 0.18s ease;
+  }
+  .footer-links a:hover { color: #fff; }
+  .footer-word {
+    width: var(--wrap);
+    margin: 0 auto;
+    font-family: "Inter", var(--sans);
+    font-size: clamp(4.4rem, 17vw, 14.5rem);
+    line-height: 0.72;
+    letter-spacing: -0.075em;
+    font-weight: 800;
+    text-align: center;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.075);
+    user-select: none;
+    transform: translateY(12%);
+    white-space: nowrap;
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    z-index: 100;
+    padding: 8px 15px;
+    border-radius: 999px;
+    background: #f3f5f9;
+    color: #090a0e;
+    font-size: 0.78rem;
+    font-weight: 600;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
+    opacity: 0;
+    transform: translate(-50%, 8px);
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgba(255, 150, 126, 0.9);
+    outline-offset: 2px;
+  }
+
+  @media (max-height: 780px) and (min-width: 861px) {
+    .hero { padding-top: 96px; padding-bottom: 26px; }
+    .hero h1 { font-size: clamp(3.1rem, 6.5vw, 5.3rem); }
+    .hero-cn { margin-top: 14px; }
+    .hero-lead { line-height: 1.65; }
+    .hero-cta { margin-top: 18px; }
+    .hero-stats { margin-top: 20px; padding-top: 16px; }
+    .hero-visual { min-height: 380px; }
+    .orbital { width: min(350px, 76vw); }
+  }
+
+  @media (max-width: 1020px) {
+    .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(320px, 0.82fr); gap: 24px; }
+    .hero-visual { min-height: 420px; }
+    .section-head { grid-template-columns: 44px minmax(0, 1fr) minmax(0, 280px); }
+    .workbench { grid-template-columns: 280px minmax(0, 1fr); }
+    .baritone-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 860px) {
+    .nav-links { display: none; }
+    .hero { padding-top: 126px; min-height: auto; }
+    .hero-grid { grid-template-columns: 1fr; gap: 38px; }
+    .hero-visual { min-height: 390px; order: 2; margin-top: -10px; }
+    .orbital { width: min(370px, 84vw); }
+    .scroll-cue { display: none; }
+    .section { padding: 70px 0; }
+    .section + .section { padding-top: 22px; }
+    .section-head { grid-template-columns: 36px minmax(0, 1fr); gap: 12px; align-items: start; }
+    .section-desc { grid-column: 2; text-align: left; margin-top: -6px; }
+    .workbench { grid-template-columns: 1fr; }
+    .wb-side { border-right: 0; border-bottom: 1px solid var(--stroke); }
+    .wb-side { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
+    .wb-side .wb-block-repos { grid-column: 1 / -1; }
+    .wb-hint { grid-column: 1 / -1; margin-top: 0; }
+    .baritone-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 640px) {
+    :root { --wrap: min(100% - 28px, 1180px); }
+    .site-header { top: 10px; }
+    .nav-shell { width: calc(100% - 20px); min-height: 54px; padding-left: 12px; }
+    .brand-text { font-size: 0.74rem; }
+    .nav-link { padding: 7px 10px; font-size: 0.76rem; }
+    .nav-link.official { display: none; }
+    .hero { padding: 112px 0 46px; }
+    h1 { font-size: clamp(3.25rem, 18vw, 5.4rem); }
+    .hero-cn { margin-top: 22px; }
+    .hero-stats { margin-top: 32px; }
+    .hero-stat strong { font-size: 1.35rem; }
+    .hero-stat { padding-right: 12px; }
+    .hero-stat + .hero-stat { padding-left: 12px; }
+    .orb-tag.t1 { right: 0; }
+    .orb-tag.t3 { left: 0; }
+
+    .section { padding: 58px 0; }
+    .section-head { margin-bottom: 24px; }
+    .section-desc { font-size: 0.8rem; }
+    .version-toolbar { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px; }
+    .version-search { width: 100%; }
+    .version-row { grid-template-columns: 28px minmax(0, 1fr); gap: 8px 10px; padding: 13px 12px; }
+    .version-actions { grid-column: 1 / -1; display: flex; gap: 7px; }
+    .version-actions .btn { flex: 1; }
+    .panel-foot { padding: 11px 12px; }
+    .zh-grid { grid-template-columns: 1fr; }
+    .zh-card { padding: 20px; }
+    .zh-big { font-size: 3.3rem; }
+    .card-actions .btn { flex: 1 1 auto; }
+
+    .wb-main { padding: 14px; }
+    .wb-side { padding: 14px; grid-template-columns: 1fr; }
+    .wb-head { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .route-item { grid-template-columns: 1fr; gap: 9px; padding: 11px; }
+    .route-actions { justify-content: flex-end; }
+    .route-url { white-space: normal; overflow-wrap: anywhere; }
+    .route-actions .btn { flex: 1; }
+    .clone-bar code { font-size: 0.63rem; }
+
+    .baritone-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .footer-inner { padding-top: 32px; }
+    .footer-word { font-size: 24vw; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+    .marquee-track { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="cosmos" aria-hidden="true"></canvas>
+<div class="page-aura" aria-hidden="true"></div>
+
+<!-- ===== 顶部悬浮导航 ===== -->
+<header class="site-header">
+  <div class="nav-shell">
+    <a class="brand" href="#top" aria-label="Meteor Client Archive 首页">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <circle cx="15.5" cy="8.5" r="4.2" fill="#ff6a58"/>
+          <path d="M3.5 20L11 12.5L13.3 14.8L8.8 20H3.5Z" fill="#ffb187"/>
+          <path d="M7 6.5L8.2 5.3L13.8 10.9L12.6 12.1L7 6.5Z" fill="#ff6a58" opacity=".72"/>
+        </svg>
+      </span>
+      <span class="brand-text">METEOR<small>ARCHIVE / 非官方</small></span>
+    </a>
+
+    <nav class="nav-links" aria-label="页面导航">
+      <a href="#versions">模组下载</a>
+      <a href="#zh">简体汉化</a>
+      <a href="#repo">仓库加速</a>
+      <a href="#baritone">Baritone</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a class="nav-link official" href="https://meteorclient.com" target="_blank" rel="noopener">
+        Meteor 官网
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+      </a>
+      <a class="nav-link github" href="https://github.com/MeteorDevelopment/meteor-client" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-1.9c-3.12.68-3.78-1.5-3.78-1.5-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 .1.64 1.72 3.07 1.22.1-.73.39-1.22.72-1.5-2.5-.29-5.12-1.25-5.12-5.56 0-1.23.44-2.23 1.15-3.02-.12-.28-.5-1.43.11-2.98 0 0 .94-.3 3.09 1.15a10.8 10.8 0 0 1 5.63 0c2.15-1.45 3.09-1.15 3.09-1.15.61 1.55.23 2.7.11 2.98.72.79 1.15 1.79 1.15 3.02 0 4.32-2.63 5.26-5.14 5.54.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8Z"/></svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ===== Hero ===== -->
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <div class="live-pill"><span class="pulse"></span> LIVE · <span id="liveText">26.3 BUILD 60</span></div>
+        <h1>
+          <span class="line">Meteor</span>
+          <span class="line outline">Client<span class="dot">.</span></span>
+        </h1>
+        <p class="hero-cn">我的世界 Meteor 客户端下载归档</p>
+        <p class="hero-lead">官方构建、简体中文汉化与 GitHub 仓库源码加速，一处直达。选择对应版本，即刻起飞。</p>
+
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" id="latestBtn" href="https://meteorclient.com/api/download?version=26.3" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            下载最新版
+            <span class="meta" id="latestBtnMeta">26.3 · #60</span>
+            <span class="arrow-dot" aria-hidden="true">↗</span>
+          </a>
+          <a class="btn btn-ghost btn-lg" href="#versions">浏览全部版本</a>
+        </div>
+
+        <div class="hero-stats" aria-label="Meteor Client 实时数据">
+          <div class="hero-stat">
+            <strong id="statDownloads" title="14,769,000">14.8M</strong>
+            <span>官方累计下载</span>
+          </div>
+          <div class="hero-stat">
+            <strong id="statOnline" title="14,198">14.2K</strong>
+            <span>当前在线玩家</span>
+          </div>
+          <div class="hero-stat">
+            <strong id="statBuilds">10</strong>
+            <span>收录官方构建</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="orbital">
+          <div class="ring r1"></div>
+          <div class="ring r2"></div>
+          <div class="ring r3"></div>
+          <div class="ring-rotor outer"></div>
+          <div class="ring-rotor"></div>
+          <div class="ring-rotor reverse"></div>
+          <span class="orb-tag t1"><i></i>FABRIC</span>
+          <span class="orb-tag t2"><i></i>ZH-CN</span>
+          <span class="orb-tag t3">BARITONE</span>
+          <div class="orb-core">
+            <span class="orb-eyebrow">LATEST BUILD</span>
+            <strong id="orbVersion">26.3</strong>
+            <span class="orb-build" id="orbBuild">BUILD #60</span>
+            <span class="orb-mc" id="orbMc">MINECRAFT 26.3</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <a class="scroll-cue" href="#versions" aria-label="向下滚动查看版本">SCROLL</a>
+  </section>
+
+  <!-- ===== 跑马灯 ===== -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>OFFICIAL BUILDS</span><span>CHINESE LOCALIZATION</span><span>GITHUB ACCELERATION</span><span>BARITONE INCLUDED</span><span>ALWAYS UP TO DATE</span>
+      <span>OFFICIAL BUILDS</span><span>CHINESE LOCALIZATION</span><span>GITHUB ACCELERATION</span><span>BARITONE INCLUDED</span><span>ALWAYS UP TO DATE</span>
+    </div>
+  </div>
+
+  <!-- ===== 01 版本列表 ===== -->
+  <section class="section" id="versions">
+    <div class="wrap">
+      <header class="section-head">
+        <div class="section-no">01</div>
+        <div>
+          <span class="kicker">RELEASE ARCHIVE</span>
+          <h2>Meteor Client 全版本</h2>
+        </div>
+        <p class="section-desc">官方构建直链整理，选择对应的 Minecraft 版本即可下载。文件放入 <code>mods</code> 文件夹即可使用。</p>
+      </header>
+
+      <div class="version-panel">
+        <div class="version-toolbar">
+          <div class="toolbar-label"><i></i><span>OFFICIAL BUILDS · <span id="versionCount">10</span> VERSIONS</span></div>
+          <label class="version-search" aria-label="搜索版本">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="versionSearch" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="搜索版本，如 1.21.11">
+            <kbd>/</kbd>
+          </label>
+        </div>
+
+        <div class="version-list" id="versionList"></div>
+        <div class="empty-state" id="versionEmpty">没有找到对应版本，试试输入更短的版本号。</div>
+
+        <div class="panel-foot">
+          <span>文件命名规则：<code>meteor-client-版本-build号.jar</code></span>
+          <span>下载源 · meteorclient.com</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 02 汉化版 ===== -->
+  <section class="section" id="zh">
+    <div class="wrap">
+      <header class="section-head">
+        <div class="section-no">02</div>
+        <div>
+          <span class="kicker">CHINESE BUILD</span>
+          <h2>简体中文汉化版</h2>
+        </div>
+        <p class="section-desc">已内置完整汉化与渲染修复，安装方式与官方版一致。社区维护，非官方构建。</p>
+      </header>
+
+      <div class="zh-grid" id="zhReleases"></div>
+      <p class="zh-foot">项目仓库：<a href="https://github.com/xiaopingzai/meteor-client-zh" target="_blank" rel="noopener">github.com/xiaopingzai/meteor-client-zh ↗</a> · 含透明方块渲染修复与 HeypixelMod 兼容处理</p>
+    </div>
+  </section>
+
+  <!-- ===== 03 仓库加速 ===== -->
+  <section class="section" id="repo">
+    <div class="wrap">
+      <header class="section-head">
+        <div class="section-no">03</div>
+        <div>
+          <span class="kicker">REPOSITORY MIRRORS</span>
+          <h2>GitHub 仓库加速</h2>
+        </div>
+        <p class="section-desc">选择仓库、分支与压缩格式，生成源码包的多线路加速链接，或直接复制 Git Clone 命令。</p>
+      </header>
+
+      <div class="workbench">
+        <aside class="wb-side">
+          <div class="wb-block-repos">
+            <span class="wb-label">选择仓库</span>
+            <div class="repo-options" id="repoTabs">
+              <button type="button" class="repo-option active" data-repo="official">
+                <span>MeteorDevelopment / meteor-client</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+              <button type="button" class="repo-option" data-repo="zh">
+                <span>xiaopingzai / meteor-client-zh</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <label class="wb-field">
+            <span class="wb-label">分支</span>
+            <select class="wb-select" id="branchSelect"></select>
+          </label>
+
+          <div class="wb-field">
+            <span class="wb-label">压缩格式</span>
+            <div class="segmented" id="repoFormat" role="group" aria-label="压缩格式">
+              <button type="button" class="active" data-format="zip" aria-pressed="true">ZIP</button>
+              <button type="button" data-format="tar.gz" aria-pressed="false">TAR.GZ</button>
+            </div>
+          </div>
+
+          <p class="wb-hint">源码包只包含仓库代码，不含编译好的 jar。想直接使用请下载上方模组。</p>
+        </aside>
+
+        <div class="wb-main">
+          <div class="wb-head">
+            <div class="wb-head-title"><i></i><code id="repoHead">MeteorDevelopment/meteor-client · master</code></div>
+            <div class="wb-head-right">4 ROUTES ONLINE</div>
+          </div>
+
+          <div class="route-list" id="repoRoutes"></div>
+
+          <div class="clone-bar">
+            <span class="clone-prompt">$</span>
+            <code id="cloneCmd"></code>
+            <button type="button" class="icon-btn" id="cloneCopy" aria-label="复制 Git Clone 命令" title="复制命令">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 04 Baritone ===== -->
+  <section class="section" id="baritone">
+    <div class="wrap">
+      <header class="section-head">
+        <div class="section-no">04</div>
+        <div>
+          <span class="kicker">BARITONE</span>
+          <h2>Baritone 官方下载</h2>
+        </div>
+        <p class="section-desc">Meteor 使用的 Baritone 分支，按 Minecraft 版本对应下载即可。</p>
+      </header>
+
+      <div class="baritone-grid" id="baritoneGrid"></div>
+      <p class="baritone-note">注：Meteor 26.1.2 对应 Baritone 26.1；1.21.6 / 1.21.7 暂无独立 Baritone 构建。</p>
+    </div>
+  </section>
+</main>
+
+<!-- ===== 页脚 ===== -->
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <circle cx="15.5" cy="8.5" r="4.2" fill="#ff6a58"/>
+          <path d="M3.5 20L11 12.5L13.3 14.8L8.8 20H3.5Z" fill="#ffb187"/>
+        </svg>
+      </span>
+      <span class="brand-text">METEOR CLIENT<small>ARCHIVE &amp; ACCELERATOR</small></span>
+    </div>
+    <p class="footer-note">非官方整理页面。文件来自 meteorclient.com 与 GitHub，Meteor Client 归 Meteor Development 所有。本页仅做下载整理，不存储任何文件。</p>
+    <div class="footer-links">
+      <a href="https://meteorclient.com" target="_blank" rel="noopener">Meteor 官网 ↗</a>
+      <a href="https://github.com/MeteorDevelopment/meteor-client" target="_blank" rel="noopener">官方 GitHub ↗</a>
+      <a href="https://github.com/xiaopingzai/meteor-client-zh" target="_blank" rel="noopener">汉化仓库 ↗</a>
+      <a href="https://github.com/xiaopingzai/MeteorClient" target="_blank" rel="noopener">页面源码 ↗</a>
+    </div>
+  </div>
+  <div class="footer-word" aria-hidden="true">METEOR</div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var OFFICIAL = 'https://meteorclient.com';
+  var ZH_BASE = 'https://github.com/xiaopingzai/meteor-client-zh/releases/download/';
+  var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var VERSIONS = [
+    { version: '26.3', build: 60, baritone: '26.3' },
+    { version: '26.2', build: 35, baritone: '26.2' },
+    { version: '26.1.2', build: 42, baritone: '26.1' },
+    { version: '1.21.11', build: 86, baritone: '1.21.11' },
+    { version: '1.21.10', build: 57, baritone: '1.21.10' },
+    { version: '1.21.8', build: 69, baritone: '1.21.8' },
+    { version: '1.21.7', build: 4, baritone: null },
+    { version: '1.21.6', build: 7, baritone: null },
+    { version: '1.21.5', build: 54, baritone: '1.21.5' },
+    { version: '1.21.4', build: 42, baritone: '1.21.4' }
+  ];
+
+  var BARITONE_VERSIONS = [
+    '26.3', '26.2', '26.1', '1.21.11', '1.21.10', '1.21.8', '1.21.5', '1.21.4',
+    '1.21.3', '1.21.1', '1.21', '1.20.6', '1.20.4', '1.20.2'
+  ];
+
+  var ZH_RELEASES = [
+    {
+      tag: 'FABRIC',
+      title: 'Fabric 26.4',
+      note: '适配 Minecraft 26.4 / 26.4.1+',
+      file: 'meteor-client-26.4-fabric-zh_cn.jar',
+      version: 'v26.4-fabric-zhcn.2',
+      size: '5.24 MB',
+      big: '26.4',
+      sup: '+'
+    },
+    {
+      tag: 'NEOFORGE',
+      title: 'NeoForge 1.21.11',
+      note: '适配 Minecraft 1.21.11 / NeoForge 21.11.x',
+      file: 'meteor-client-1.21.11-neoforge.jar',
+      version: 'v1.21.11-neoforge.2',
+      size: '5.13 MB',
+      big: '1.21.11',
+      sup: '',
+      alt: true
+    }
+  ];
+
+  var MIRRORS = [
+    { id: 'primary', name: '主线路', prefix: 'https://gh-proxy.com/', domain: 'gh-proxy.com' },
+    { id: 'backup', name: '备用线路', prefix: 'https://gh-proxy.org/', domain: 'gh-proxy.org' },
+    { id: 'backup2', name: '备用线路 2', prefix: 'https://ghproxy.net/', domain: 'ghproxy.net' },
+    { id: 'direct', name: 'GitHub 直连', prefix: '', domain: 'github.com' }
+  ];
+
+  var REPOS = {
+    official: {
+      owner: 'MeteorDevelopment',
+      repo: 'meteor-client',
+      label: 'MeteorDevelopment/meteor-client',
+      branches: [
+        { id: 'master', label: 'master（最新开发）' },
+        { id: '1.21.11', label: '1.21.11' },
+        { id: '1.21.10', label: '1.21.10' }
+      ]
+    },
+    zh: {
+      owner: 'xiaopingzai',
+      repo: 'meteor-client-zh',
+      label: 'xiaopingzai/meteor-client-zh',
+      branches: [
+        { id: 'main', label: 'main（汉化仓库）' }
+      ]
+    }
+  };
+
+  var latestVersion = '26.3';
+  var repoState = { id: 'official', branch: 'master', format: 'zip' };
+  var toastTimer = null;
+
+  function $(id) { return document.getElementById(id); }
+
+  function create(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  function svgIcon(paths, attrs) {
+    var ns = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', (attrs && attrs.width) || '2');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    svg.setAttribute('aria-hidden', 'true');
+    paths.forEach(function (d) {
+      var path = document.createElementNS(ns, 'path');
+      path.setAttribute('d', d);
+      svg.appendChild(path);
+    });
+    return svg;
+  }
+
+  function showToast(message) {
+    var toast = $('toast');
+    toast.textContent = message;
+    toast.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2200);
+  }
+
+  function copyText(text, button) {
+    if (!text) return;
+    function done() {
+      showToast('已复制');
+      if (button) {
+        button.classList.add('copied');
+        setTimeout(function () { button.classList.remove('copied'); }, 1200);
+      }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done); });
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+
+  function fallbackCopy(text, done) {
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    try {
+      if (document.execCommand('copy')) done();
+      else showToast('复制失败，请手动选中');
+    } catch (err) {
+      showToast('复制失败，请手动选中');
+    }
+    document.body.removeChild(area);
+  }
+
+  function meteorUrl(version) {
+    return OFFICIAL + '/api/download?version=' + encodeURIComponent(version);
+  }
+  function baritoneUrl(version) {
+    return OFFICIAL + '/api/downloadBaritone?version=' + encodeURIComponent(version);
+  }
+  function fullNumber(value) {
+    var n = Number(value);
+    return isFinite(n) && n > 0 ? n.toLocaleString('en-US') : '';
+  }
+  function compactNumber(value) {
+    var n = Number(value);
+    if (!isFinite(n) || n <= 0) return '—';
+    if (n >= 1e6) return (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'M';
+    if (n >= 1e3) return (n / 1e3).toFixed(1).replace(/\.0$/, '') + 'K';
+    return String(n);
+  }
+
+  /* ===== 版本列表 ===== */
+  function renderVersions() {
+    var list = $('versionList');
+    var empty = $('versionEmpty');
+    var query = ($('versionSearch').value || '').trim().toLowerCase();
+    list.innerHTML = '';
+
+    var shown = 0;
+    VERSIONS.forEach(function (item) {
+      if (query && item.version.toLowerCase().indexOf(query) === -1) return;
+      shown++;
+      var isLatest = item.version === latestVersion;
+
+      var row = create('article', 'version-row' + (isLatest ? ' is-latest' : ''));
+      row.appendChild(create('div', 'v-index', String(shown).padStart(2, '0')));
+
+      var info = create('div', 'v-info');
+      var title = create('div', 'v-title');
+      title.appendChild(create('h3', '', item.version));
+      if (isLatest) title.appendChild(create('span', 'badge badge-live', 'LATEST'));
+      title.appendChild(create('span', 'v-build', '#' + item.build));
+      info.appendChild(title);
+      info.appendChild(create('code', 'v-file', 'meteor-client-' + item.version + '-' + item.build + '.jar'));
+      row.appendChild(info);
+
+      var actions = create('div', 'v-actions');
+      var dl = create('a', 'btn btn-primary btn-sm');
+      dl.href = meteorUrl(item.version);
+      dl.target = '_blank';
+      dl.rel = 'noopener';
+      dl.appendChild(svgIcon(['M12 3v12', 'm7 10 5 5 5-5', 'M5 21h14'], { width: '2.2' }));
+      dl.appendChild(document.createTextNode('下载'));
+      actions.appendChild(dl);
+
+      if (item.baritone) {
+        var bar = create('a', 'btn btn-ghost btn-sm', 'Baritone ' + item.baritone);
+        bar.href = baritoneUrl(item.baritone);
+        bar.target = '_blank';
+        bar.rel = 'noopener';
+        actions.appendChild(bar);
+      }
+
+      row.appendChild(actions);
+      list.appendChild(row);
+    });
+
+    $('versionCount').textContent = String(VERSIONS.length);
+    empty.classList.toggle('show', shown === 0);
+  }
+
+  /* ===== 汉化版 ===== */
+  function renderZhReleases() {
+    var container = $('zhReleases');
+    ZH_RELEASES.forEach(function (rel) {
+      var card = create('article', 'zh-card');
+
+      var top = create('div', 'zh-top');
+      top.appendChild(create('span', 'chip' + (rel.alt ? ' neoforge' : ''), rel.tag));
+      top.appendChild(create('span', 'zh-size', rel.size));
+      card.appendChild(top);
+
+      var big = create('div', 'zh-big', rel.big);
+      if (rel.sup) big.appendChild(create('sup', '', rel.sup));
+      card.appendChild(big);
+
+      card.appendChild(create('h3', '', rel.title));
+      card.appendChild(create('p', 'zh-desc', rel.note));
+      card.appendChild(create('code', 'zh-file', rel.file));
+
+      var actions = create('div', 'card-actions');
+      var base = ZH_BASE + rel.version + '/' + rel.file;
+
+      var main = create('a', 'btn btn-primary btn-sm');
+      main.href = 'https://gh-proxy.com/' + base;
+      main.target = '_blank';
+      main.rel = 'noopener';
+      main.appendChild(svgIcon(['M12 3v12', 'm7 10 5 5 5-5', 'M5 21h14'], { width: '2.2' }));
+      main.appendChild(document.createTextNode('加速下载'));
+      actions.appendChild(main);
+
+      var backup = create('a', 'btn btn-ghost btn-sm', '备用线路');
+      backup.href = 'https://ghproxy.net/' + base;
+      backup.target = '_blank';
+      backup.rel = 'noopener';
+      actions.appendChild(backup);
+
+      var origin = create('a', 'btn btn-quiet btn-sm', 'GitHub 原链 ↗');
+      origin.href = base;
+      origin.target = '_blank';
+      origin.rel = 'noopener';
+      actions.appendChild(origin);
+
+      card.appendChild(actions);
+      container.appendChild(card);
+    });
+  }
+
+  /* ===== 仓库加速 ===== */
+  function currentRepo() { return REPOS[repoState.id]; }
+
+  function renderRepoRoutes() {
+    var repo = currentRepo();
+    var routesEl = $('repoRoutes');
+    routesEl.innerHTML = '';
+
+    var ext = repoState.format === 'tar.gz' ? 'tar.gz' : 'zip';
+    var branchEncoded = repoState.branch.split('/').map(encodeURIComponent).join('/');
+    var base = 'https://github.com/' + repo.owner + '/' + repo.repo +
+      '/archive/refs/heads/' + branchEncoded + '.' + ext;
+
+    $('repoHead').textContent = repo.owner + '/' + repo.repo + ' · ' + repoState.branch + ' · ' + ext;
+
+    MIRRORS.forEach(function (mirror) {
+      var url = mirror.prefix ? mirror.prefix + base : base;
+      var item = create('div', 'route-item' + (mirror.id === 'primary' ? ' primary' : ''));
+
+      var info = create('div', 'route-info');
+      var title = create('div', 'route-title');
+      title.appendChild(document.createTextNode(mirror.name));
+      title.appendChild(create('em', '', mirror.domain));
+      info.appendChild(title);
+      var urlEl = create('code', 'route-url', url);
+      urlEl.title = url;
+      info.appendChild(urlEl);
+
+      var actions = create('div', 'route-actions');
+      var dl = create('a', 'btn btn-primary btn-sm', '下载');
+      dl.href = url;
+      dl.target = '_blank';
+      dl.rel = 'noopener';
+      actions.appendChild(dl);
+
+      var copy = create('button', 'icon-btn');
+      copy.type = 'button';
+      copy.setAttribute('aria-label', '复制' + mirror.name + '链接');
+      copy.title = '复制链接';
+      copy.appendChild(svgIcon(['M9 9h11v11H9z', 'M5 15V5a2 2 0 0 1 2-2h10']));
+      copy.addEventListener('click', function () { copyText(url, copy); });
+      actions.appendChild(copy);
+
+      item.appendChild(info);
+      item.appendChild(actions);
+      routesEl.appendChild(item);
+    });
+
+    var cloneBase = 'https://github.com/' + repo.owner + '/' + repo.repo + '.git';
+    $('cloneCmd').textContent = 'git clone ' + MIRRORS[0].prefix + cloneBase;
+  }
+
+  function renderRepoControls() {
+    var repo = currentRepo();
+    $('repoTabs').querySelectorAll('.repo-option').forEach(function (btn) {
+      var active = btn.dataset.repo === repoState.id;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+
+    var select = $('branchSelect');
+    select.innerHTML = '';
+    repo.branches.forEach(function (branch) {
+      var opt = document.createElement('option');
+      opt.value = branch.id;
+      opt.textContent = branch.label;
+      select.appendChild(opt);
+    });
+    if (!repo.branches.some(function (b) { return b.id === repoState.branch; })) {
+      repoState.branch = repo.branches[0].id;
+    }
+    select.value = repoState.branch;
+
+    $('repoFormat').querySelectorAll('button').forEach(function (btn) {
+      var active = btn.dataset.format === repoState.format;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+
+    renderRepoRoutes();
+  }
+
+  /* ===== Baritone ===== */
+  function renderBaritone() {
+    var grid = $('baritoneGrid');
+    grid.innerHTML = '';
+    BARITONE_VERSIONS.forEach(function (version) {
+      var isLatest = version === latestVersion;
+      var tile = create('a', 'baritone-tile' + (isLatest ? ' latest' : ''));
+      tile.href = baritoneUrl(version);
+      tile.target = '_blank';
+      tile.rel = 'noopener';
+      tile.appendChild(create('span', 'bar-num', version));
+      var meta = create('span', 'bar-meta');
+      meta.appendChild(document.createTextNode(isLatest ? 'LATEST' : 'DOWNLOAD'));
+      meta.appendChild(svgIcon(['M7 17 17 7', 'M8 7h9v9'], { width: '2' }));
+      tile.appendChild(meta);
+      grid.appendChild(tile);
+    });
+  }
+
+  /* ===== 实时数据 ===== */
+  function applyLatest(version, build) {
+    if (!version || !build) return;
+    var existing = null;
+    VERSIONS.forEach(function (item) { if (item.version === version) existing = item; });
+    if (existing) existing.build = build;
+    else VERSIONS.unshift({ version: version, build: build, baritone: version });
+
+    if (BARITONE_VERSIONS.indexOf(version) === -1) BARITONE_VERSIONS.unshift(version);
+    latestVersion = version;
+
+    $('latestBtn').href = meteorUrl(version);
+    $('latestBtnMeta').textContent = version + ' · #' + build;
+    $('liveText').textContent = version + ' BUILD ' + build;
+    $('orbVersion').textContent = version;
+    $('orbBuild').textContent = 'BUILD #' + build;
+    $('orbMc').textContent = 'MINECRAFT ' + version;
+    $('statBuilds').textContent = String(VERSIONS.length);
+
+    renderVersions();
+    renderBaritone();
+  }
+
+  function loadStats() {
+    if (!window.fetch) return;
+    fetch(OFFICIAL + '/api/stats', { cache: 'no-store' })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (data) {
+        if (!data) return;
+        if (data.downloads) {
+          $('statDownloads').textContent = compactNumber(data.downloads);
+          $('statDownloads').title = fullNumber(data.downloads);
+        }
+        if (data.onlinePlayers) {
+          $('statOnline').textContent = compactNumber(data.onlinePlayers);
+          $('statOnline').title = fullNumber(data.onlinePlayers);
+        }
+        var latest = data.baritone_mc_version;
+        var builds = data.builds || {};
+        if (latest && builds[latest]) applyLatest(latest, Number(builds[latest]));
+      })
+      .catch(function () {});
+  }
+
+  /* ===== 事件 ===== */
+  $('versionSearch').addEventListener('input', renderVersions);
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === '/' && document.activeElement !== $('versionSearch') &&
+        !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {
+      event.preventDefault();
+      $('versionSearch').focus();
+      $('versionSearch').scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'center' });
+    }
+  });
+
+  $('repoTabs').addEventListener('click', function (event) {
+    var btn = event.target.closest('.repo-option');
+    if (!btn) return;
+    var id = btn.dataset.repo;
+    if (!REPOS[id]) return;
+    repoState.id = id;
+    repoState.branch = REPOS[id].branches[0].id;
+    renderRepoControls();
+  });
+
+  $('branchSelect').addEventListener('change', function (event) {
+    repoState.branch = event.target.value;
+    renderRepoRoutes();
+  });
+
+  $('repoFormat').addEventListener('click', function (event) {
+    var btn = event.target.closest('button[data-format]');
+    if (!btn) return;
+    repoState.format = btn.dataset.format === 'tar.gz' ? 'tar.gz' : 'zip';
+    renderRepoControls();
+  });
+
+  $('cloneCopy').addEventListener('click', function () {
+    copyText($('cloneCmd').textContent, $('cloneCopy'));
+  });
+
+  /* ===== Hero 光晕跟随 ===== */
+  var hero = document.querySelector('.hero');
+  if (hero && !prefersReduced) {
+    hero.addEventListener('pointermove', function (event) {
+      var rect = hero.getBoundingClientRect();
+      hero.style.setProperty('--mx', ((event.clientX - rect.left) / rect.width * 100) + '%');
+      hero.style.setProperty('--my', ((event.clientY - rect.top) / rect.height * 100) + '%');
+    }, { passive: true });
+  }
+
+  /* ===== 星空与流星 ===== */
+  function initCosmos() {
+    var canvas = $('cosmos');
+    if (!canvas || !canvas.getContext) return;
+    var ctx = canvas.getContext('2d');
+    var w = 0, h = 0, dpr = 1;
+    var stars = [];
+    var meteors = [];
+    var nextMeteor = 1200;
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      canvas.style.width = w + 'px';
+      canvas.style.height = h + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      buildStars();
+    }
+
+    function buildStars() {
+      stars = [];
+      var count = Math.min(170, Math.max(60, Math.floor(w * h / 11000)));
+      for (var i = 0; i < count; i++) {
+        stars.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 1.1 + 0.25,
+          a: Math.random() * 0.55 + 0.12,
+          speed: Math.random() * 0.08 + 0.01,
+          phase: Math.random() * Math.PI * 2,
+          twinkle: Math.random() * 0.015 + 0.003
+        });
+      }
+    }
+
+    function spawnMeteor() {
+      var startX = w * (0.45 + Math.random() * 0.6);
+      var startY = -40;
+      var len = 90 + Math.random() * 120;
+      var angle = Math.PI * (0.72 + Math.random() * 0.08);
+      meteors.push({
+        x: startX,
+        y: startY,
+        vx: Math.cos(angle) * 8.5,
+        vy: Math.sin(angle) * 8.5,
+        len: len,
+        life: 1,
+        decay: 0.012 + Math.random() * 0.01,
+        width: 1 + Math.random() * 1.0
+      });
+    }
+
+    function draw(now) {
+      ctx.clearRect(0, 0, w, h);
+
+      for (var i = 0; i < stars.length; i++) {
+        var s = stars[i];
+        var alpha = s.a + Math.sin(now * s.twinkle + s.phase) * 0.15;
+        s.y += s.speed;
+        if (s.y > h + 2) { s.y = -2; s.x = Math.random() * w; }
+        ctx.beginPath();
+        ctx.fillStyle = 'rgba(235, 240, 255, ' + Math.max(0, alpha).toFixed(3) + ')';
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      for (var j = meteors.length - 1; j >= 0; j--) {
+        var m = meteors[j];
+        m.x += m.vx;
+        m.y += m.vy;
+        m.life -= m.decay;
+        if (m.life <= 0 || m.y > h + 150 || m.x < -200 || m.x > w + 200) {
+          meteors.splice(j, 1);
+          continue;
+        }
+        var tailX = m.x - m.vx * (m.len / 9);
+        var tailY = m.y - m.vy * (m.len / 9);
+        var grad = ctx.createLinearGradient(m.x, m.y, tailX, tailY);
+        grad.addColorStop(0, 'rgba(255, 236, 224, ' + (0.9 * m.life).toFixed(3) + ')');
+        grad.addColorStop(0.25, 'rgba(255, 150, 120, ' + (0.55 * m.life).toFixed(3) + ')');
+        grad.addColorStop(1, 'rgba(255, 90, 69, 0)');
+        ctx.beginPath();
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = m.width;
+        ctx.lineCap = 'round';
+        ctx.moveTo(m.x, m.y);
+        ctx.lineTo(tailX, tailY);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.fillStyle = 'rgba(255, 248, 242, ' + (0.95 * m.life).toFixed(3) + ')';
+        ctx.arc(m.x, m.y, m.width * 0.9, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      if (now > nextMeteor) {
+        spawnMeteor();
+        nextMeteor = now + 1800 + Math.random() * 2800;
+      }
+
+      requestAnimationFrame(draw);
+    }
+
+    resize();
+    window.addEventListener('resize', function () {
+      window.clearTimeout(canvas._resizeTimer);
+      canvas._resizeTimer = window.setTimeout(resize, 150);
+    });
+
+    if (prefersReduced) {
+      ctx.clearRect(0, 0, w, h);
+      for (var k = 0; k < stars.length; k++) {
+        ctx.beginPath();
+        ctx.fillStyle = 'rgba(235, 240, 255, ' + stars[k].a + ')';
+        ctx.arc(stars[k].x, stars[k].y, stars[k].r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    } else {
+      requestAnimationFrame(draw);
+    }
+  }
+
+  /* ===== 初始化 ===== */
+  renderVersions();
+  renderZhReleases();
+  renderRepoControls();
+  renderBaritone();
+  loadStats();
+  initCosmos();
+})();
+</script>
+</body>
+</html>
