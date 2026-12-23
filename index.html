@@ -581,6 +581,13 @@
     font-size: 0.54rem;
   }
 
+  .orb-version sup {
+    margin-left: 3px;
+    font-size: 0.3em;
+    vertical-align: super;
+    -webkit-text-fill-color: var(--violet-2);
+    color: var(--violet-2);
+  }
   .orb-version {
     margin: auto 0 0;
     font-family: var(--sans);
@@ -1636,8 +1643,8 @@
     </a>
 
     <nav class="nav-links" aria-label="页面导航">
-      <a href="#versions">版本库</a>
       <a href="#zh">简体汉化</a>
+      <a href="#versions">版本库</a>
       <a href="#repo">仓库加速</a>
       <a href="#baritone">Baritone</a>
     </nav>
@@ -1679,13 +1686,13 @@
         </h1>
 
         <div class="hero-tagline">Minecraft 客户端下载归档</div>
-        <p class="hero-lead">官方构建、简体中文汉化与 GitHub 仓库加速。所有版本，一处直达。</p>
+        <p class="hero-lead">简体中文汉化、官方构建与 GitHub 仓库加速。所有版本，一处直达。</p>
 
         <div class="hero-cta">
-          <a class="btn btn-primary btn-lg" id="latestBtn" href="https://meteorclient.com/api/download?version=26.3" target="_blank" rel="noopener">
+          <a class="btn btn-primary btn-lg" id="zhDownloadBtn" href="https://gh-proxy.com/https://github.com/xiaopingzai/meteor-client-zh/releases/download/v26.4-fabric-zhcn.2/meteor-client-26.4-fabric-zh_cn.jar" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-            下载最新版本
-            <span class="meta" id="latestBtnMeta">26.3 · #60</span>
+            下载汉化版
+            <span class="meta" id="zhDownloadMeta">26.4+ · Fabric</span>
             <span class="btn-arrow" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
             </span>
@@ -1721,23 +1728,23 @@
 
           <div class="stack-card main">
             <div class="card-head">
-              <span class="live"><i></i>LATEST RELEASE</span>
-              <span class="card-stable">STABLE</span>
+              <span class="live"><i></i>CHINESE EDITION</span>
+              <span class="card-stable">ZH-CN</span>
             </div>
-            <div class="orb-version" id="orbVersion">26.3</div>
+            <div class="orb-version">26.4<sup>+</sup></div>
             <div class="orb-meta">
-              <span id="orbBuild">BUILD #60</span>
+              <span>FABRIC</span>
               <span class="sep">/</span>
-              <span id="orbMc">MINECRAFT 26.3</span>
+              <span>MC 26.4.1+</span>
             </div>
-            <code class="orb-file" id="orbFile">meteor-client-26.3-60.jar</code>
+            <code class="orb-file">meteor-client-26.4-fabric-zh_cn.jar</code>
             <div class="card-foot">
-              <span><b>FABRIC</b> / OFFICIAL</span>
+              <span><b>简体中文</b> / 完整汉化</span>
               <span>JAR · READY</span>
             </div>
           </div>
 
-          <div class="float-chip chip-zh"><i></i>简体中文汉化版</div>
+          <div class="float-chip chip-zh"><i></i>HeypixelMod 兼容</div>
           <div class="float-chip chip-baritone">BARITONE 26.3 <span>↗</span></div>
         </div>
 
@@ -1750,8 +1757,8 @@
   <div class="signal-bar" aria-hidden="true">
     <div class="wrap signal-inner">
       <div class="signal-group">
-        <span>OFFICIAL BUILDS</span>
         <span>CHINESE LOCALIZATION</span>
+        <span>OFFICIAL BUILDS</span>
         <span>REPOSITORY MIRRORS</span>
         <span>BARITONE</span>
       </div>
@@ -1759,11 +1766,33 @@
     </div>
   </div>
 
-  <!-- ===== 01 版本库 ===== -->
-  <section class="section" id="versions">
+  <!-- ===== 01 汉化版 ===== -->
+  <section class="section" id="zh">
+    <div class="wrap zh-layout">
+      <div class="zh-intro reveal">
+        <div class="sec-meta" style="padding-top:0"><b>(01)</b> LOCALIZATION</div>
+        <h2>中文，<br><em>原生体验。</em></h2>
+        <p>内置完整简体中文界面与聊天消息，同时修复花朵等方块显示成彩色方块的问题。安装方式与官方版一致。</p>
+        <ul class="feature-list">
+          <li><span>01</span>完整简体中文界面</li>
+          <li><span>02</span>透明方块渲染修复</li>
+          <li><span>03</span>HeypixelMod 兼容</li>
+        </ul>
+        <a class="zh-repo-link" href="https://github.com/xiaopingzai/meteor-client-zh" target="_blank" rel="noopener">
+          查看汉化项目仓库
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+        </a>
+      </div>
+
+      <div class="zh-stack" id="zhReleases"></div>
+    </div>
+  </section>
+
+  <!-- ===== 02 版本库 ===== -->
+  <section class="section section-soft" id="versions">
     <div class="wrap">
       <header class="sec-head reveal">
-        <div class="sec-meta"><b>(01)</b> RELEASES</div>
+        <div class="sec-meta"><b>(02)</b> RELEASES</div>
         <div class="sec-title-row">
           <div class="sec-title">
             <span class="sec-kicker">OFFICIAL BUILD INDEX</span>
@@ -1791,28 +1820,6 @@
           <span>SOURCE · METEORCLIENT.COM</span>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- ===== 02 汉化版 ===== -->
-  <section class="section section-soft" id="zh">
-    <div class="wrap zh-layout">
-      <div class="zh-intro reveal">
-        <div class="sec-meta" style="padding-top:0"><b>(02)</b> LOCALIZATION</div>
-        <h2>中文，<br><em>原生体验。</em></h2>
-        <p>内置完整简体中文界面与聊天消息，同时修复花朵等方块显示成彩色方块的问题。安装方式与官方版一致。</p>
-        <ul class="feature-list">
-          <li><span>01</span>完整简体中文界面</li>
-          <li><span>02</span>透明方块渲染修复</li>
-          <li><span>03</span>HeypixelMod 兼容</li>
-        </ul>
-        <a class="zh-repo-link" href="https://github.com/xiaopingzai/meteor-client-zh" target="_blank" rel="noopener">
-          查看汉化项目仓库
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-        </a>
-      </div>
-
-      <div class="zh-stack" id="zhReleases"></div>
     </div>
   </section>
 
@@ -2324,13 +2331,7 @@
     if (BARITONE_VERSIONS.indexOf(version) === -1) BARITONE_VERSIONS.unshift(version);
     latestVersion = version;
 
-    $('latestBtn').href = meteorUrl(version);
-    $('latestBtnMeta').textContent = version + ' · #' + build;
     $('liveText').textContent = 'BUILD ' + version + ' · #' + build;
-    $('orbVersion').textContent = version;
-    $('orbBuild').textContent = 'BUILD #' + build;
-    $('orbMc').textContent = 'MINECRAFT ' + version;
-    $('orbFile').textContent = 'meteor-client-' + version + '-' + build + '.jar';
 
     var buildsEl = $('statBuilds');
     buildsEl.textContent = String(VERSIONS.length);
