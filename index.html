@@ -1020,7 +1020,7 @@ h2 {
   <section class="hero" id="top">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <div class="hero-status"><span class="status-dot" aria-hidden="true"></span><span id="liveText">最新构建 26.3 · #62</span></div>
+        <div class="hero-status"><span class="status-dot" aria-hidden="true"></span><span id="liveText">最新构建 26.4.1 · #1</span></div>
         <h1>Meteor Client<span class="h1-sub">下载归档</span></h1>
         <p class="hero-lead">简体中文汉化优先，官方构建、源码镜像与 Baritone 集中整理。选好版本，放进 <code>mods</code> 文件夹就能用。</p>
         <div class="hero-cta">
@@ -1034,7 +1034,7 @@ h2 {
         <dl class="hero-stats">
           <div><dt>官方累计下载</dt><dd id="statDownloads">14.8<span class="unit">M</span></dd></div>
           <div><dt>当前在线玩家</dt><dd id="statOnline">14.2<span class="unit">K</span></dd></div>
-          <div><dt>收录官方构建</dt><dd id="statBuilds">10<span class="unit">+</span></dd></div>
+          <div><dt>收录官方构建</dt><dd id="statBuilds">11<span class="unit">+</span></dd></div>
         </dl>
       </div>
 
@@ -1192,7 +1192,7 @@ h2 {
       </header>
 
       <div class="baritone-grid" id="baritoneGrid"></div>
-      <p class="baritone-note">注：Meteor 26.1.2 对应 Baritone 26.1；1.21.6 / 1.21.7 暂无独立 Baritone 构建。</p>
+      <p class="baritone-note">注：Meteor 26.1.2 对应 Baritone 26.1；26.4.1 与 1.21.6 / 1.21.7 暂无独立 Baritone 构建。</p>
     </div>
   </section>
 </main>
@@ -1224,6 +1224,7 @@ h2 {
   var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var VERSIONS = [
+    { version: '26.4.1', build: 1, baritone: null },
     { version: '26.3', build: 62, baritone: '26.3' },
     { version: '26.2', build: 35, baritone: '26.2' },
     { version: '26.1.2', build: 42, baritone: '26.1' },
@@ -1292,7 +1293,8 @@ h2 {
     }
   };
 
-  var latestVersion = '26.3';
+  var latestVersion = '26.4.1';
+  var latestBaritoneVersion = '26.3';
   var repoState = { id: 'official', branch: 'master', format: 'zip' };
   var toastTimer = null;
 
@@ -1602,7 +1604,7 @@ h2 {
     var grid = $('baritoneGrid');
     grid.innerHTML = '';
     BARITONE_VERSIONS.forEach(function (version) {
-      var isLatest = version === latestVersion;
+      var isLatest = version === latestBaritoneVersion;
       var tile = create('a', 'baritone-tile' + (isLatest ? ' latest' : ''));
       tile.href = baritoneUrl(version);
       tile.target = '_blank';
@@ -1617,22 +1619,51 @@ h2 {
   }
 
   /* ===== 实时数据 ===== */
+  function compareVersions(a, b) {
+    var pa = String(a).split('.').map(function (n) { return parseInt(n, 10) || 0; });
+    var pb = String(b).split('.').map(function (n) { return parseInt(n, 10) || 0; });
+    var len = Math.max(pa.length, pb.length);
+    for (var i = 0; i < len; i++) {
+      var da = pa[i] || 0;
+      var db = pb[i] || 0;
+      if (da !== db) return da - db;
+    }
+    return 0;
+  }
+
+  function baritoneForVersion(version) {
+    if (version === '26.1.2') return '26.1';
+    return BARITONE_VERSIONS.indexOf(version) !== -1 ? version : null;
+  }
+
+  function updateBuildStat() {
+    var buildsEl = $('statBuilds');
+    buildsEl.textContent = String(VERSIONS.length);
+    if (VERSIONS.length > 9) buildsEl.appendChild(create('span', 'unit', '+'));
+  }
+
   function applyLatest(version, build) {
     if (!version || !build) return;
     var existing = null;
     VERSIONS.forEach(function (item) { if (item.version === version) existing = item; });
     if (existing) existing.build = build;
-    else VERSIONS.unshift({ version: version, build: build, baritone: version });
+    else VERSIONS.unshift({ version: version, build: build, baritone: baritoneForVersion(version) });
 
-    if (BARITONE_VERSIONS.indexOf(version) === -1) BARITONE_VERSIONS.unshift(version);
     latestVersion = version;
-
     $('liveText').textContent = '最新构建 ' + version + ' · #' + build;
+    updateBuildStat();
+    renderVersions();
+    renderBaritone();
+  }
 
-    var buildsEl = $('statBuilds');
-    buildsEl.textContent = String(VERSIONS.length);
-    if (VERSIONS.length > 9) buildsEl.appendChild(create('span', 'unit', '+'));
-
+  function applyBaritoneLatest(version) {
+    if (!version) return;
+    latestBaritoneVersion = version;
+    if (BARITONE_VERSIONS.indexOf(version) === -1) BARITONE_VERSIONS.unshift(version);
+    VERSIONS.forEach(function (item) {
+      if (item.version === version) item.baritone = version;
+      if (item.version === '26.1.2' && version === '26.1') item.baritone = '26.1';
+    });
     renderVersions();
     renderBaritone();
   }
@@ -1645,9 +1676,13 @@ h2 {
         if (!data) return;
         if (data.downloads) setStat($('statDownloads'), data.downloads);
         if (data.onlinePlayers) setStat($('statOnline'), data.onlinePlayers);
-        var latest = data.baritone_mc_version;
         var builds = data.builds || {};
-        if (latest && builds[latest]) applyLatest(latest, Number(builds[latest]));
+        var versions = Object.keys(builds).sort(compareVersions);
+        if (versions.length) {
+          var latest = versions[versions.length - 1];
+          if (builds[latest]) applyLatest(latest, Number(builds[latest]));
+        }
+        if (data.baritone_mc_version) applyBaritoneLatest(data.baritone_mc_version);
       })
       .catch(function () {});
   }
