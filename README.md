@@ -17,4 +17,4 @@ Meteor Client 全版本下载页面：官方构建直链、Baritone、简体中�
 
 ## 部署
 
-页面为单文件 `index.html`，通过 GitHub Pages 从 `main` 分支根目录发布。
+页面入口为 `index.html`，图标与字体位于 `assets/`，通过 GitHub Pages 从 `main` 分支根目录发布。
